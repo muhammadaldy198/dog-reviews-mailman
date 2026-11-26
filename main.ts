@@ -1,8 +1,10 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
-// One line, one dog, one mailman: the whistle stays buried.
-const LINE =
+const PICK =
   "He blows his dog-whistle at me every morning like I am supposed to applaud. I buried it under the rosebush. He hums now. Badly.";
+const TARGET = "/output/entry.txt";
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE + "\n");
+writeFileSync(TARGET, PICK + "\n", "utf8");
+chmodSync(TARGET, 0o644);
+// Fix 2026-11-26: chmodSync keeps entry.txt at mode 644 (review finding MINOR).
